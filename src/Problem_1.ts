@@ -16,6 +16,10 @@ Examples
 
 // Solution-1
 
+// I need first to indetify every number in the given array
+// then I need to calculate the repitions of every number
+// then return the first number
+
 type Tdatabase = { value: number; repitions: number }[];
 function isRepited(number: number, database: Tdatabase) {
   if (!number || !database) return;
@@ -44,7 +48,27 @@ export const findOdd = (numbers: number[]): number | null => {
   return oddObjectOfRepitions.value;
 };
 
-console.log(findOdd([7]));
-console.log(findOdd([1, 1, 2]));
-console.log(findOdd([0]));
-console.log(findOdd([1, 2, 2, 3, 3, 3, 4, 3, 3, 3, 2, 2, 1]));
+// Solution-2
+
+export function findOddV2(numbers: number[]): number | null {
+  const isOdd = (n: number) => n % 2 !== 0;
+  // indetify numbers in the arrray
+  const numbersIndetified: {
+    number: number;
+    repitions: number;
+    isOddRepitions: boolean;
+  }[] = Array.from(new Set(numbers)).map((number: number) => {
+    // calculate every number repitions
+    const repitionNum = numbers.filter((num) => num === number).length;
+    return {
+      number,
+      repitions: repitionNum,
+      isOddRepitions: isOdd(repitionNum),
+    };
+  });
+  console.log(numbersIndetified);
+  // return odd one value
+  return (
+    numbersIndetified.filter((num) => num.isOddRepitions)[0]?.number ?? null
+  );
+}
