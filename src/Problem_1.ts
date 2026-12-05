@@ -72,3 +72,13 @@ export function findOddV2(numbers: number[]): number | null {
     numbersIndetified.filter((num) => num.isOddRepitions)[0]?.number ?? null
   );
 }
+
+// Solution-3
+
+// 1 => [1,1,1,1].length => old or not
+
+export function findOddV3(numbers: number[]) {
+  return numbers.find(
+    (number) => numbers.filter((num) => num === number).length % 2 !== 0,
+  );
+}
