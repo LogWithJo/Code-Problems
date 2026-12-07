@@ -1,5 +1,7 @@
 // link: https://www.codewars.com/kata/54da5a58ea159efa38000836/train/typescript
 
+import { benchMark } from './benchMarks';
+
 /*
 // Problem
 Given an array of integers, find the one that appears an odd number of times.
@@ -29,7 +31,7 @@ function isRepited(number: number, database: Tdatabase) {
 }
 const isOdd = (num: number): boolean => num % 2 !== 0;
 
-export const findOdd = (numbers: number[]): number | null => {
+export const findOddV1 = (numbers: number[]): number | null => {
   if (!numbers) return null;
   const database: Tdatabase = [];
   numbers.forEach((number) => {
@@ -44,7 +46,6 @@ export const findOdd = (numbers: number[]): number | null => {
   const [oddObjectOfRepitions] = database.filter(({ repitions }) =>
     isOdd(repitions),
   );
-  console.log(database);
   return oddObjectOfRepitions.value;
 };
 
@@ -66,7 +67,6 @@ export function findOddV2(numbers: number[]): number | null {
       isOddRepitions: isOdd(repitionNum),
     };
   });
-  console.log(numbersIndetified);
   // return odd one value
   return (
     numbersIndetified.filter((num) => num.isOddRepitions)[0]?.number ?? null
@@ -77,8 +77,14 @@ export function findOddV2(numbers: number[]): number | null {
 
 // 1 => [1,1,1,1].length => old or not
 
-export function findOddV3(numbers: number[]) {
-  return numbers.find(
+export const findOddV3 = (numbers: number[]) =>
+  numbers.find(
     (number) => numbers.filter((num) => num === number).length % 2 !== 0,
   );
-}
+
+// Solution-4
+
+console.log(benchMark('findOddV1', () => findOddV1([1, 2, 1])));
+console.log(benchMark('findOddV2', () => findOddV2([1, 2, 1])));
+console.log(benchMark('findOddV3', () => findOddV3([1, 2, 1])));
+// https://gemini.google.com/u/0/app/2b90ba7a0025e184?usp=dot_new
